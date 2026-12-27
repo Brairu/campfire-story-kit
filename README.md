@@ -1,6 +1,6 @@
 # Campfire Story Kit
 
-Skills for Claude, for people who want to write good stories with AI and not one more generic one. Any genre, any size: a page, a script, a series, a book.
+Skills for AI coding agents, such as Claude Code, OpenCode, Codex and Gemini CLI, for people who want to write good stories with AI and not one more generic one. Any genre, any size: a page, a script, a series, a book.
 
 **New to this?** Say: *"I want to write a story and I don't know where to begin."* Stuck in the middle of one? Say that.
 
@@ -11,7 +11,7 @@ Skills for Claude, for people who want to write good stories with AI and not one
 | **human-fiction** | Writes and revises fiction so it reads like a person wrote it, keeping your plot and your voice | the dialogue feels fake, or the text "sounds like AI" |
 | **horror-story** | When to show the monster, how a scare works, silence and dread | the story, or one scene, should frighten |
 
-You don't need to call them by name, and you don't need all of them. Ask for what you want, and Claude picks the skill. They work together: structure decides what happens, human-fiction decides how it's said.
+You don't need to call them by name, and you don't need all of them. Ask for what you want, and the AI picks the skill. They work together: structure decides what happens, human-fiction decides how it's said.
 
 ## Install
 
@@ -31,7 +31,41 @@ claude plugin install campfire-story-kit@campfire-story-kit
 
 To try it from a folder or a zip without installing: `claude --plugin-dir ./campfire-story-kit.zip`
 
-**What works where.** The skills work everywhere. The two agents need Claude Code or Cowork, because a normal chat can't start agents. One small script needs Python 3, and nothing else.
+### In OpenCode, Codex, Gemini CLI, Qwen Code, Antigravity, Copilot CLI or Cursor
+
+```
+git clone https://github.com/Brairu/campfire-story-kit
+python campfire-story-kit/install.py opencode
+```
+
+Change `opencode` to `codex`, `gemini`, `qwen`, `antigravity`, `copilot` or `cursor`. Add `--project path/to/folder` to install in one project only, and `--dry-run` to see what it would do. It never overwrites a file of yours unless you say `--replace`, which is also how you update.
+
+No Python? Copy the folders inside `skills` to `.agents/skills`, in your project or in your home folder. All of these programs read it, and so do many others. That way you get no agents.
+
+### Which programs, and how sure we are
+
+| Program | Skills | Agents | How we know |
+|---|---|---|---|
+| Claude Code | yes | yes | made and used in it |
+| OpenCode 1.19, Codex 0.180, Gemini CLI 0.74, Qwen Code 0.32 | yes | yes | installed and run in December 2026, with a stand-in for the AI: the program found the skills, called an agent, and gave it the right model and an empty context |
+| Antigravity, Copilot CLI, Cursor (now Grok Build) | should | should | follows their documentation, not tried yet |
+| Others that read `.agents/skills` | should | no | use `install.py other` |
+| A plain chat, such as the ChatGPT or DeepSeek site | by hand | no | paste the text of a `SKILL.md` at the start of the chat |
+
+If you try one of the "should", tell us in an issue.
+
+### With any model
+
+DeepSeek, GLM, Kimi, Llama and Qwen are models, not programs: you choose them inside one of the programs above, or run them on your own computer. Nothing here asks for a model by name. Agents use the model of your session unless you say otherwise:
+
+```
+python campfire-story-kit/install.py opencode --model deepseek/deepseek-flash
+python campfire-story-kit/install.py opencode --model fiction-reviewer=openai/gpt-5.4
+```
+
+The name is the one your program uses. In Gemini CLI, for example, it has no provider in front, and Antigravity only takes `flash` or `pro`. The skills were written and compared on Claude. Other models haven't been judged yet, and a small one may follow fewer of the rules.
+
+The two agents are a help for long texts, not a need: without them, the skills do the same work in your session. One small script needs Python 3, and nothing else.
 
 ## The skills
 
@@ -88,7 +122,7 @@ Only what is about fear: a ladder from the first noise to the body of the monste
 
 ## Make it yours
 
-Most rules are marked as firm, convention or taste. Taste is ours, and you should change it: put your own rules in your project's `CLAUDE.md`, and they win over the skills. Beliefs, humor, how sad an ending may be: the skills ask you once, and your answer beats their advice.
+Most rules are marked as firm, convention or taste. Taste is ours, and you should change it: put your own rules in your project's instructions file (`AGENTS.md`, `CLAUDE.md` or `GEMINI.md`, depending on the program), and they win over the skills. Beliefs, humor, how sad an ending may be: the skills ask you once, and your answer beats their advice.
 
 ## Known limits
 
