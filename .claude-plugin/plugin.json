@@ -1,8 +1,8 @@
 {
   "name": "campfire-story-kit",
   "displayName": "Campfire Story Kit",
-  "version": "1.0.0",
-  "description": "Skills for making stories that don't feel generic: fiction and dialogue without AI habits, a table where characters improvise their own scenes, structure for horror told in parts, and camera direction for Godot.",
+  "version": "2.0.0",
+  "description": "Skills for writing stories of any genre that don't feel generic: a starting point for beginners, structure, dialogue and prose that sound like a person, and a skill just for horror.",
   "author": {
     "name": "Brairu"
   },
@@ -10,14 +10,16 @@
   "repository": "https://github.com/Brairu/campfire-story-kit",
   "license": "MIT",
   "keywords": [
-    "fiction",
-    "dialogue",
-    "writing",
-    "horror",
     "storytelling",
+    "fiction",
+    "writing",
+    "dialogue",
     "screenwriting",
-    "cinematography",
-    "camera",
-    "godot"
+    "story-structure",
+    "plot",
+    "editing",
+    "novel",
+    "short-story",
+    "horror"
   ]
 }

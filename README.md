@@ -1,15 +1,17 @@
 # Campfire Story Kit
 
-Four skills for Claude, for people who want to make good stories with AI and not one more generic one. They came out of making a low-poly horror series: the writing, the dialogue, the scares and the camera.
+Skills for Claude, for people who want to write good stories with AI and not one more generic one. Any genre, any size: a page, a script, a series, a book.
+
+**New to this?** Say: *"I want to write a story and I don't know where to begin."* Stuck in the middle of one? Say that.
 
 | Skill | What it does | Use it when |
 |---|---|---|
+| **start-a-story** | Takes you from no idea, half an idea or a draft that stopped to a finished story | you don't know where to begin, or you keep starting again |
+| **story-structure** | Finds holes, loose clues, scenes that change nothing and weak endings, in any genre | you're planning a story, or something in it doesn't work |
 | **human-fiction** | Writes and revises fiction so it reads like a person wrote it, keeping your plot and your voice | the dialogue feels fake, or the text "sounds like AI" |
-| **character-table** | Plays a scene like a tabletop RPG: each character is a separate agent who knows only what that person knows | an important conversation needs better lines |
-| **serial-horror-story** | Checks clues, payoffs, who knows what, when to show the monster, and how each part ends | you're planning or checking a horror series |
-| **godot-cinema-director** | Turns "a close-up, a little to the side" into an exact camera, and checks the whole scene before you record | you film scenes in Godot 4 |
+| **horror-story** | When to show the monster, how a scare works, silence and dread | the story, or one scene, should frighten |
 
-You don't need to call them by name. Ask for what you want, and Claude picks the skill.
+You don't need to call them by name, and you don't need all of them. Ask for what you want, and Claude picks the skill. They work together: structure decides what happens, human-fiction decides how it's said.
 
 ## Install
 
@@ -29,15 +31,33 @@ claude plugin install campfire-story-kit@campfire-story-kit
 
 To try it from a folder or a zip without installing: `claude --plugin-dir ./campfire-story-kit.zip`
 
-**What works where.** The skills work everywhere. The character table and the other agents need Claude Code or Cowork, because a normal chat can't start agents. The scripts need Python 3 and nothing else, except Pillow for PNG images. The camera files are for Godot 4.
+**What works where.** The skills work everywhere. The two agents need Claude Code or Cowork, because a normal chat can't start agents. One small script needs Python 3, and nothing else.
 
 ## The skills
 
+### start-a-story
+
+Five steps: seed, bible, scenes, draft, finish. It begins where you are, asks little, and gives you something in the first answer. Two one-page templates with a filled example are in [`templates`](skills/start-a-story/templates). If you stopped halfway, it doesn't send you back to the beginning.
+
+> **Try:** "I have three chapters and I keep rewriting the first. No homework, please."
+
+### story-structure
+
+It reads the whole story and keeps a ledger of promises: where each clue is born, who notices, where it pays off. For longer stories it makes six passes, one thing at a time: the calendar, the body, the things, who knows what, who disappears, what was left unanswered. It proposes the smallest fix, looks for the mistake that could be a gift, and leaves your mysteries open.
+
+> **Try:** "Here's my outline. Is there a hole? Does any part drag?"
+
+An example of a hole and one fix that closes two:
+
+> Ruth is afraid of water (3) and rows alone at night (6), and Sam somehow knows about the boat (5). What if Sam taught her, in secret, between those chapters? Then both are true, and when he denies having seen her, he's lying for her.
+
+Two full examples, a one-minute comedy and a three-part mystery, are in [`references/examples.md`](skills/story-structure/references/examples.md).
+
 ### human-fiction
 
-AI fiction rarely fails because of one word. It fails because it explains what the scene already showed, everyone talks the same way, and every paragraph closes on an effect. This skill works in that order: explanation, dialogue, then sentences. It covers 14 habits of narration, how people of different ages really talk, and how to check that no fact or clue was lost. A small script counts the habits in long texts.
+AI fiction rarely fails because of one word. It fails because it explains what the scene already showed, everyone talks the same way, and every paragraph closes on an effect. This skill works in that order: explanation, dialogue, then sentences. It covers 14 habits of narration, how people of different ages really talk, who in a conversation knows more than they say, and how to check that no fact or clue was lost.
 
-> **Try:** "Revise this scene with human-fiction. The two of them are 17 and they sound like lawyers."
+> **Try:** "Revise this scene. The two of them are 17 and they sound like lawyers."
 
 Before:
 
@@ -53,55 +73,33 @@ After:
 
 It's made for **English** fiction. The habits and the script are specific to the language.
 
-### character-table
+### horror-story
 
-A writer alone knows everything, so their characters answer knowing too much. Here a game master describes the place, and each character answers on their turn from their own card: what they want, what they hide, what they know so far. Four rounds at most. In the end, a director picks two to four finds and fits them into your scene. Your original is never replaced; you compare and choose.
+Only what is about fear: a ladder from the first noise to the body of the monster, five steps of a scare that works, why people walk toward the danger, and what silence is for. With separate pages for [very short horror](skills/horror-story/references/very-short.md) and for [hard cases](skills/horror-story/references/hard-cases.md): horror for children, horror that is also funny, horror with no monster.
 
-> **Try:** "Run the character table for the scene where Nora tells her brother about the hatch. Compare it with my version."
-
-It spends many calls, so keep it for conversations that matter.
-
-### serial-horror-story
-
-For stories told in parts: vertical shorts, web series, podcasts, serialized fiction. It reads the whole series and builds a ledger of clues: where each one is born, who notices, where it pays off. It looks for facts that vanish, a monster shown too early, endings that repeat, and reasons missing on screen. It proposes the smallest fix, and leaves your mysteries open.
-
-> **Try:** "Here are the four parts of my series. Is there a plot hole? Does any part drag?"
-
-There's a full example, with an invented series, in [`references/example.md`](skills/serial-horror-story/references/example.md).
-
-### godot-cinema-director
-
-You describe each shot in a small file: who, what size, which angle, how long. The scripts compute the camera, draw every shot with stick figures and check about 30 things: crossing the 180 line, a head cropped, the camera inside a wall, a jerky move, a face hidden by the app's buttons, a sound that jumps at the cut. It includes a guide to shots, light, horror and pace, a camera class for Godot, and shaders for rack focus and fisheye in the Compatibility renderer.
-
-> **Try:** "Plan the cameras for this 16-second scene, vertical, and show me the shot sheet."
-
-![Shot sheet: eight frames drawn with stick figures](docs/shot-sheet.png)
-
-```
-python skills/godot-cinema-director/scripts/check_scene.py skills/godot-cinema-director/scripts/example_scene.json
-python skills/godot-cinema-director/scripts/shot_sheet.py  skills/godot-cinema-director/scripts/example_scene.json sheet.svg
-```
+> **Try:** "My creature shows up in the second scene and nobody is scared. Why?"
 
 ## The agents
 
 | Agent | Job |
 |---|---|
-| `character` | plays one person at the character table, and sees nothing else |
-| `scene-director` | picks the best finds from the table and builds the final scene |
 | `fiction-rewriter` | rewrites long texts in a separate context |
 | `fiction-reviewer` | compares the revision with the original, read-only |
 
 ## Make it yours
 
-Most rules are marked as firm, convention or taste. Taste is ours, and you should change it: put your own rules in your project's `CLAUDE.md`, and they win over the skills. In the camera skill, every limit is in one table at the top of `check_scene.py`.
+Most rules are marked as firm, convention or taste. Taste is ours, and you should change it: put your own rules in your project's `CLAUDE.md`, and they win over the skills. Beliefs, humor, how sad an ending may be: the skills ask you once, and your answer beats their advice.
 
 ## Known limits
 
-- The camera math in Python has 78 tests, all passing. The Godot files are a renamed copy of a version checked in Godot 4.8, and haven't been run in Godot since the renaming. Run `test_camera.gd` once (see `references/godot.md`), and tell us if anything fails.
-- The skills help you judge your work. They don't replace reading aloud, or watching the video on a phone.
+**A strong model already writes well without this.** We compared answers with and without these skills on invented cases, with a reader who didn't know which was which. In the first two blind rounds the skills won only one case in four each time: the rules made the text careful and a little dull. We changed them so they check a first version instead of dictating it, and in the last round they won three in four, two of them by a small margin. One reader, twelve cases: judge with your own text.
+
+In all three dialogue cases, the version made with the skills kept more of the original facts.
+
+They help you judge your work. They don't replace reading aloud, or one honest reader.
 
 ## Credits
 
-The ideas behind the rules, with links, are in `references/sources.md` of the horror and camera skills: Hitchcock, Chekhov, Michel Chion, Walter Murch, Christophe Lino, Tim Smith and others. Everything is written in our own words, and the example stories are invented. Two other camera skills were looked at for comparison; nothing was copied from them.
+The ideas behind the rules, with links, are in the `references/sources.md` of each skill that has one: Hitchcock, Chekhov, Michel Chion and others. Everything is written in our own words, and the example stories are invented.
 
 License: [MIT](LICENSE). Use it, change it, share it. Just keep the license notice.

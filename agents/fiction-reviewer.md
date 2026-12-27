@@ -1,6 +1,6 @@
 ---
 name: fiction-reviewer
-description: Checks a revised piece of fiction against the original, in a clean context and read-only - lost facts, clues or feelings first, then new habits the revision created, then old ones that are left. Use after fiction-rewriter or the character table, before showing the author.
+description: Checks a revised piece of fiction against the original, in a clean context and read-only - lost facts, clues or feelings first, then new habits the revision created, then old ones that are left. Use after a rewrite, before showing the author.
 tools: Read, Glob, Grep
 disallowedTools: Write, Edit, Bash
 model: inherit

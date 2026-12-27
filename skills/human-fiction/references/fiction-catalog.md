@@ -77,3 +77,31 @@ After:
 **Silence as a character.** Say which sound was missing: *the fridge had stopped*.
 
 **An explanation in the hour of danger.** Someone running doesn't recite where the curse came from. Put it earlier, in pieces, or later, wrong.
+
+## Hard cases
+
+**A phone call, one side only.** The reader hears half. Leave gaps that can be guessed, and one that can't. Don't repeat the other person's line inside the answer (*"What do you mean, he's gone?"*).
+- Weak: *"You're at the hospital? With Dad? And they said it's his heart?"*
+- Better: *"Which entrance? ... No, don't put him on. Which entrance."*
+
+**A lie told well.** The liar isn't nervous. They're helpful, a little too complete, and answer the question that hasn't come yet. Give the reader one thing that doesn't fit, earlier or later, never in the same line.
+- Weak: *"I was, um, at the library," he lied, avoiding her eyes.*
+- Better: *"Library. It closed at eight, so we sat on the steps, me and Joel." The library was being painted.* The last sentence goes wherever the reader already knows it from.
+
+**Someone speaking their second language, or a scene "translated" into English.** Not broken grammar. If they're speaking their own language, they're fluent: simple words, a formality or a way of building the sentence that belongs to them, now and then a word that has no translation. A missing contraction can be a voice. Keep it where it marks one person, and never for everybody.
+
+**The narrator is a character.** They're allowed the habits this skill cuts, if the habits are theirs: a comparison too many, an opinion, a promise to explain later. What they can't do is explain the scene as if they were outside it. What they get wrong is the best part.
+
+**Comedy.** The person who is funny doesn't know it. Cut after the laugh, not after the comment on the laugh. The third element of a list breaks the pattern, and then you stop. If a joke needs *he joked*, it isn't there yet.
+- Weak: *"I'm fine," she said sarcastically, standing in a foot of water.*
+- Better: *"I'm fine." She moved the lamp to a higher shelf.*
+
+**Violence, sex, grief.** The clearer the sentence, the stronger. One exact detail, in the order it happened, without the word that judges it. Stop earlier than feels right.
+
+**The crying scene.** Whoever tries not to cry is easier to believe than whoever cries. Give them a job that needs both hands.
+
+**Exposition nobody wants to say.** Give it to someone who gains something by saying it, in front of someone who'd rather they didn't. Or let it be wrong, and corrected.
+
+**The author's strange sentence.** Ungrammatical, repeated, crooked, and it stops you. Ask what it does before you touch it. A doubled word can be a drumbeat (*The road, the road again*). If the rest of the page is careful, it was on purpose.
+
+**You want to cut the last line and the author loves it.** Leave it and offer the version without it, side by side. Say what each one makes the reader do.
