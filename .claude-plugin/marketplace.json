@@ -1,0 +1,12 @@
+{
+  "name": "campfire-story-kit",
+  "description": "Skills for stories, dialogue, horror and camera work.",
+  "owner": { "name": "Brairu" },
+  "plugins": [
+    {
+      "name": "campfire-story-kit",
+      "source": "./",
+      "description": "Fiction and dialogue without AI habits, characters who improvise their own scenes, structure for horror series, and camera direction for Godot."
+    }
+  ]
+}
